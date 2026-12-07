@@ -559,7 +559,10 @@ function submitTellUs(){
   var reg = { segment: REG_SEGMENT, subtype: REG_SUBTYPE, name: val('tuName'), email: email,
               interests: picks('#tuInterests .chip.sel'), at: Date.now() };
   try{ localStorage.setItem(REG_KEY, JSON.stringify(reg)); }catch(e){}
-  tcfGo(REG_SEGMENT === 'advisor' ? SITE.advisors : SITE.community);
+  /* V1 + LPL designs: both personas go to the account page in the LaunchPad Lab design, and the
+     welcome animation plays there first (it reads this one-time flag). */
+  try{ sessionStorage.setItem('tcf_intro_next', '1'); }catch(e){}
+  tcfGo(SITE.account);
 }
 function giveToFund(name){
   GIVE_TARGET = name;
@@ -591,12 +594,12 @@ function openFund(i){
      Advisor → Continue             → advisors/
      Impact Map / Calculator        → tools/ (in the frame, loaded on first open)
    ============================================================ */
-var SITE = { portal:'portal/', community:'community/', advisors:'advisors/',
+var SITE = { portal:'portal/', community:'community/', advisors:'advisors/', account:'account/',
              map:'tools/impact-map.html', calc:'tools/impact-calculator.html' };
 var REG_KEY = 'tcf_registration';   /* read by assets/js/tcf-bridge.js in community/ and advisors/ */
 
 function tcfGo(url){
-  var toApp = url === SITE.community || url === SITE.advisors;
+  var toApp = url === SITE.community || url === SITE.advisors || url === SITE.account;
   if (!toApp || REDUCE){ closePopup(); location.href = url; return; }
   /* V1: green cover (the welcome animation's color) fades in over the window, then the app opens */
   var cover = document.createElement('div');

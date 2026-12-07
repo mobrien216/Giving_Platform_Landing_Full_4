@@ -99,4 +99,5 @@
 
   /* ---------- index.html#join (used elsewhere in the prototype) opens registration ---------- */
   if (location.hash === '#register') setTimeout(function(){ openPopup('register'); }, 300);
+  if (location.hash === '#give') setTimeout(function(){ openPopup('give'); }, 300);   /* the account page's Give button */
 })();
