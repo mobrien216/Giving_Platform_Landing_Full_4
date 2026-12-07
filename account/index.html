@@ -17,7 +17,8 @@
 <link rel="preload" href="../assets/fonts/source-sans-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site/application.css?v=41a4ef9e">
 <link rel="stylesheet" href="../assets/site/site.css?v=8aff75ef">
-<link rel="stylesheet" href="../assets/account/account.css?v=49c3142f">
+<link rel="stylesheet" href="../assets/account/leaflet.css?v=c52c6a4c">
+<link rel="stylesheet" href="../assets/account/account.css?v=2576b1b3">
 <link rel="icon" href="../assets/img/favicon.svg">
 </head>
 <body class="page-dashboard">
@@ -157,26 +158,121 @@
     </section>
 
     <!-- ============ IMPACT MAP ============ -->
+    <!-- ============ IMPACT MAP (as on tcfgivingplatform.org/account/impact-map, 12-07-2026) ============ -->
     <section class="section section--muted acct-view" data-view="impact-map" hidden>
-      <div class="wrap wrap--wide">
-        <header class="mb-6">
-          <p class="eyebrow">Explore your impact</p>
+      <div class="wrap">
+        <header class="mb-8">
           <h1 class="mb-2">Impact Map</h1>
-          <p class="lede mb-0">See where our grants land across Greater Cleveland. Filter by what you care about or where you live.</p>
+          <p class="lede mb-0 max-w-xl">See where our grants land across Greater Cleveland.</p>
         </header>
-        <div class="acct-tool"><iframe class="acct-frame" data-src="../tools/impact-map.html?embed=1" title="Impact Map"></iframe></div>
+        <div class="cols cols--2 gap-8">
+          <div class="col-span-full">
+            <h2 class="visually-hidden">Where our work lands</h2>
+            <section class="card">
+              <div class="card__body" id="impactMap">
+                <div class="mb-4 grid gap-3">
+                  <div class="relative flex items-start gap-3">
+                    <div class="min-w-0 flex-1">
+                      <div class="search-field">
+                        <label for="grant_search" class="visually-hidden">Search grants by organization, area of interest, ZIP code or project</label>
+                        <svg class="icon search-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                        <input type="search" id="grant_search" name="grant_search" placeholder="Search by organization, area of interest, ZIP code or project" class="search-field__input" autocomplete="off" spellcheck="false">
+                      </div>
+                    </div>
+                    <details class="impact-map__filter" id="mapFilter">
+                      <summary class="impact-map__filter-summary">Filters<span id="mapChosen"></span></summary>
+                      <div class="impact-map__filter-panel">
+                        <div class="impact-map__scroll">
+                          <fieldset class="option-list option-list--compact" id="mapCategories">
+                            <legend class="visually-hidden">Show grants in these focus areas</legend>
+                          </fieldset>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                  <p class="impact-map__count" role="status" id="mapCount"></p>
+                </div>
+
+                <div class="cols cols--2-1 items-start">
+                  <div class="impact-map__map-cell">
+                    <div class="impact-map" role="region" id="mapCanvas" tabindex="0" aria-label="Map of Foundation grants across Greater Cleveland. Each dot is a grant. Use the plus and minus buttons to zoom in and out. The list beside it has the same grants."></div>
+                  </div>
+                  <div class="impact-map__key-cell">
+                    <details class="expander expander--compact">
+                      <summary class="expander__summary"><span class="expander__text"><span class="expander__title">Map key</span></span></summary>
+                      <div class="expander__body"><div class="impact-map__key cols cols--2 text-sm" id="mapKey"></div></div>
+                    </details>
+                  </div>
+                  <div class="impact-map__list-cell">
+                    <ul class="impact-map__scroll impact-map__list" id="mapList" aria-label="All grants"></ul>
+                  </div>
+                </div>
+
+                <div class="mt-6" id="grantDetail" aria-live="polite"></div>
+                <p class="mt-6 mb-0 text-sm" id="mapNote"></p>
+              </div>
+            </section>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ IMPACT CALCULATOR ============ -->
+    <!-- ============ IMPACT CALCULATOR (as on tcfgivingplatform.org/account/impact-calculator, 12-07-2026) ============ -->
     <section class="section section--muted acct-view" data-view="impact-calculator" hidden>
-      <div class="wrap wrap--wide">
-        <header class="mb-6">
-          <p class="eyebrow">Explore your impact</p>
+      <div class="wrap">
+        <header class="mb-8">
           <h1 class="mb-2">Impact Calculator</h1>
-          <p class="lede mb-0">See what a gift could do over the years.</p>
+          <p class="lede mb-0 max-w-xl">See what a gift could do over the years.</p>
         </header>
-        <div class="acct-tool"><iframe class="acct-frame" data-src="../tools/impact-calculator.html?embed=1" title="Impact Calculator"></iframe></div>
+        <div class="cols cols--2 gap-8">
+          <div class="col-span-full">
+            <h2 class="visually-hidden">Impact Calculator</h2>
+            <div class="grid gap-8">
+              <div class="cols cols--2 items-start">
+                <form id="calcForm" onsubmit="return false">
+                  <section class="card">
+                    <header class="card__header">
+                      <div class="card__top"><h3 class="card__title">Grow your gift</h3></div>
+                      <p class="card__subtitle">Move the sliders to see what your gift could become.</p>
+                    </header>
+                    <div class="card__body">
+                      <div class="grid gap-5">
+                        <fieldset class="option-list">
+                          <legend class="visually-hidden">Gift type</legend>
+                          <div class="option-list__group"><label class="option-list__item" for="mode_0"><input class="option-list__input" type="radio" id="mode_0" name="mode" value="monthly" checked><span class="option-list__text"><span>Monthly gift</span></span></label></div>
+                          <div class="option-list__group"><label class="option-list__item" for="mode_1"><input class="option-list__input" type="radio" id="mode_1" name="mode" value="onetime"><span class="option-list__text"><span>One-time gift</span></span></label></div>
+                        </fieldset>
+                        <div class="field range" data-range data-prefix="$" data-suffix="/mo" data-suffix-one="">
+                          <div class="range__head"><label class="field__label" for="gift">Gift amount</label><output class="range__value" for="gift" aria-live="off" data-out>$100/mo</output></div>
+                          <input class="range__input" type="range" id="gift" name="gift" value="100" min="25" max="1000" step="25" aria-valuetext="$100 per month">
+                          <div class="range__bounds" aria-hidden="true"><span data-min>$25/mo</span><span data-max>$1,000/mo</span></div>
+                        </div>
+                        <div class="field range" data-range data-prefix="" data-suffix=" years" data-suffix-one=" year">
+                          <div class="range__head"><label class="field__label" for="years">Years of growth</label><output class="range__value" for="years" aria-live="off" data-out>15 years</output></div>
+                          <input class="range__input" type="range" id="years" name="years" value="15" min="1" max="25" step="1" aria-valuetext="15 years">
+                          <div class="range__bounds" aria-hidden="true"><span data-min>1 year</span><span data-max>25 years</span></div>
+                        </div>
+                        <div class="field range" data-range data-prefix="" data-suffix="%" data-suffix-one="">
+                          <div class="range__head"><label class="field__label" for="rate">Annual growth rate</label><output class="range__value" for="rate" aria-live="off" data-out>8%</output></div>
+                          <input class="range__input" type="range" id="rate" name="rate" value="8" min="1" max="12" step="0.5" aria-valuetext="8%">
+                          <div class="range__bounds" aria-hidden="true"><span data-min>1%</span><span data-max>12%</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                  <p class="visually-hidden" role="status" id="calcStatus"></p>
+                </form>
+                <div id="calcResults"></div>
+              </div>
+              <div class="alert status-info" role="status">
+                <div class="alert__body">
+                  <p class="alert__title">An illustration, not a promise</p>
+                  <p class="alert__text mb-0">Actual results will differ. It is not financial, tax or legal advice.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -195,6 +291,10 @@
 </dialog>
 <div class="acct-toast" id="toast" role="status"></div>
 
-<script src="../assets/account/account.js?v=c645128e"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="../assets/account/map-data.js?v=7487ab2e"></script>
+<script src="../assets/account/tools.js?v=97572b98"></script>
+<script src="../assets/account/account.js?v=5a520d63"></script>
 </body>
 </html>

@@ -98,8 +98,7 @@
     if (VIEWS.indexOf(v) < 0) v = 'overview';
     $$('.acct-view').forEach(function(sec){ sec.hidden = sec.getAttribute('data-view') !== v; });
     $$('.side-nav__link').forEach(function(a){ if (a.getAttribute('data-view') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    var frame = $('.acct-view[data-view="' + v + '"] iframe[data-src]');
-    if (frame && !frame.getAttribute('src')) frame.src = frame.getAttribute('data-src');
+    if (window.TCFAccountTools) window.TCFAccountTools.show(v);   /* the map sizes itself once it is visible */
     document.title = ({ 'overview':'Your account', 'for-you':'Stories for you', 'impact-map':'Impact Map', 'impact-calculator':'Impact Calculator' })[v] + ' | Cleveland Foundation';
     window.scrollTo(0, 0);
     setNav(false);
@@ -121,16 +120,6 @@
     menu.open = false;
     var t = $('#toast'); t.textContent = 'Settings aren’t part of this demo.'; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2800);
-  });
-
-  /* ---------- embedded tools grow to their content, so the page scrolls as one ---------- */
-  $$('.acct-frame').forEach(function(f){
-    f.addEventListener('load', function(){
-      try {
-        var d = f.contentDocument, fit = function(){ var h = d.documentElement.scrollHeight; if (h > 200) f.style.height = h + 'px'; };
-        fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(d.body); else setInterval(fit, 1000);
-      } catch(e){}
-    });
   });
 
   /* ---------- welcome animation, after registration only ---------- */
