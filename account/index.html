@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your account | Cleveland Foundation</title>
+<meta name="description" content="A vibrant Greater Cleveland where no Clevelander is left behind.">
+<meta name="theme-color" content="#164430">
+<!-- Registration account page in the LaunchPad Lab (tcfgivingplatform.org) design, saved 12-07-2026.
+     Demo: no sign-in. Opens straight from registration (after the welcome animation) or from the
+     landing page's Account link. Only the Impact Map, Impact Calculator and community stories. -->
+<script>
+/* the welcome animation plays only when someone arrives from registration (landing.js sets the flag) */
+(function(){ try{ if (sessionStorage.getItem('tcf_intro_next') === '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-pending'); }catch(e){} })();
+</script>
+<link rel="preload" href="../assets/fonts/paralucent-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site/application.css?v=41a4ef9e">
+<link rel="stylesheet" href="../assets/site/site.css?v=8aff75ef">
+<link rel="stylesheet" href="../assets/account/account.css?v=49c3142f">
+<link rel="icon" href="../assets/img/favicon.svg">
+</head>
+<body class="page-dashboard">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ WELCOME ANIMATION (after registration only) ============ -->
+<div class="intro" id="intro" aria-label="Welcome animation">
+  <button type="button" class="intro-skip" id="introSkip">Skip intro</button>
+  <iframe class="intro-frame" id="introFrame" title="Cleveland Foundation welcome animation" tabindex="-1" aria-hidden="true"></iframe>
+</div>
+
+<div class="dashboard">
+  <div class="side-nav">
+    <a class="side-nav__logo" aria-label="Cleveland Foundation home" href="../">
+      <img alt="Cleveland Foundation" width="148" height="48" src="../assets/site/img/logo-white.svg">
+    </a>
+    <button type="button" class="side-nav__toggle" aria-expanded="false" aria-controls="side-nav-links" aria-label="Menu" id="navToggle">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg>
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="M6 6l12 12"></path></svg>
+    </button>
+
+    <nav class="side-nav__nav" id="side-nav-links" aria-label="Account">
+      <ul class="side-nav__list">
+        <li>
+          <a class="side-nav__link" href="#/overview" data-view="overview">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li>
+          <a class="side-nav__link" href="#/for-you" data-view="for-you">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>For You</span>
+          </a>
+        </li>
+        <li>
+          <a class="side-nav__link" href="#/impact-map" data-view="impact-map">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15"></path><path d="M15 6v15"></path></svg>
+            <span>Impact Map</span>
+          </a>
+        </li>
+        <li>
+          <a class="side-nav__link" href="#/impact-calculator" data-view="impact-calculator">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <span>Impact Calculator</span>
+          </a>
+        </li>
+        <li class="side-nav__cta"><a class="btn btn--accent btn--sm" href="../#give">Give</a></li>
+      </ul>
+    </nav>
+
+    <div class="side-nav__foot">
+      <details class="profile-menu" id="profileMenu">
+        <summary class="profile-menu__button" id="profileButton" aria-label="Profile menu">
+          <span class="profile-menu__avatar" aria-hidden="true" id="avatar">JS</span>
+          <span class="profile-menu__who">
+            <span class="profile-menu__name" id="whoName">Jamie Sullivan</span>
+            <span class="profile-menu__caption" id="whoRole">Community Member</span>
+          </span>
+        </summary>
+        <div class="profile-menu__panel">
+          <p class="profile-menu__hint">Have more than one role? Add another profile type in Settings to switch between them.</p>
+          <div class="profile-menu__foot">
+            <button type="button" class="profile-menu__item" id="settingsBtn">
+              <span class="profile-menu__tick"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></span><span>Settings</span>
+            </button>
+            <a class="profile-menu__item" href="../">
+              <span class="profile-menu__tick"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg></span><span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <main id="main" class="dashboard__main">
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="section section--muted acct-view" data-view="overview">
+      <div class="wrap">
+        <div class="grid grid-cols-1 gap-10">
+          <section class="card on-dark">
+            <div class="card__body">
+              <div class="palette-art palette-art--corner" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="relative max-w-xl">
+                <p class="eyebrow" id="welcomeRole">Community Member</p>
+                <h1 class="mb-2" id="welcomeName">Welcome, Jamie</h1>
+                <p class="lede mb-0">You're part of a community that wants to see Greater Cleveland thrive, now and for generations to come. Below, you'll see tools tailored to your interests.</p>
+              </div>
+            </div>
+          </section>
+
+          <div>
+            <h2 class="mb-4">Explore your impact</h2>
+            <div class="cols cols--2 cols--phone-2">
+              <section class="card card--hued hue-blue on-dark card--lower-circle">
+                <div class="card__body">
+                  <div class="flex min-h-48 flex-col items-start justify-center">
+                    <h3 class="mt-0 mb-1">Impact Map</h3>
+                    <p class="mb-5 text-sm">See where our grants land across Greater Cleveland.</p>
+                    <a class="btn btn--inverse btn--md" href="#/impact-map">Open impact map</a>
+                  </div>
+                </div>
+              </section>
+              <section class="card card--hued hue-red on-dark card--upper-circle">
+                <div class="card__body">
+                  <div class="flex min-h-48 flex-col items-start justify-center">
+                    <h3 class="mt-0 mb-1">Impact Calculator</h3>
+                    <p class="mb-5 text-sm">See what a gift could do over the years.</p>
+                    <a class="btn btn--inverse btn--md" href="#/impact-calculator">Open impact calculator</a>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="mb-4">Stories for you</h2>
+            <div class="cols cols--3 cols--phone-2" id="overviewStories"></div>
+            <p class="mt-6 mb-0"><a class="btn btn--secondary btn--md" href="#/for-you">See all stories for you</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOR YOU (community stories) ============ -->
+    <section class="section section--muted acct-view" data-view="for-you" hidden>
+      <div class="wrap">
+        <header class="mb-8">
+          <p class="eyebrow">For You</p>
+          <h1 class="mb-2">Stories for you</h1>
+          <p class="lede mb-0">News and stories from across Greater Cleveland, picked for the causes you care about.</p>
+        </header>
+        <div class="acct-filters" id="storyFilters" role="group" aria-label="Filter stories by cause"></div>
+        <div class="cols cols--3 cols--phone-2" id="allStories"></div>
+      </div>
+    </section>
+
+    <!-- ============ IMPACT MAP ============ -->
+    <section class="section section--muted acct-view" data-view="impact-map" hidden>
+      <div class="wrap wrap--wide">
+        <header class="mb-6">
+          <p class="eyebrow">Explore your impact</p>
+          <h1 class="mb-2">Impact Map</h1>
+          <p class="lede mb-0">See where our grants land across Greater Cleveland. Filter by what you care about or where you live.</p>
+        </header>
+        <div class="acct-tool"><iframe class="acct-frame" data-src="../tools/impact-map.html?embed=1" title="Impact Map"></iframe></div>
+      </div>
+    </section>
+
+    <!-- ============ IMPACT CALCULATOR ============ -->
+    <section class="section section--muted acct-view" data-view="impact-calculator" hidden>
+      <div class="wrap wrap--wide">
+        <header class="mb-6">
+          <p class="eyebrow">Explore your impact</p>
+          <h1 class="mb-2">Impact Calculator</h1>
+          <p class="lede mb-0">See what a gift could do over the years.</p>
+        </header>
+        <div class="acct-tool"><iframe class="acct-frame" data-src="../tools/impact-calculator.html?embed=1" title="Impact Calculator"></iframe></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- story reader -->
+<dialog class="acct-reader" id="reader" aria-labelledby="readerTitle">
+  <div class="media media--wide"><img id="readerImg" alt=""></div>
+  <div class="acct-reader__body">
+    <div class="tag-row" id="readerTags"></div>
+    <h2 id="readerTitle" class="mt-3 mb-3"></h2>
+    <p id="readerText" class="lede"></p>
+    <p class="text-sm acct-note">Demo: the full story would open here.</p>
+    <div class="flex justify-end"><button type="button" class="btn btn--primary btn--md" id="readerClose">Close</button></div>
+  </div>
+</dialog>
+<div class="acct-toast" id="toast" role="status"></div>
+
+<script src="../assets/account/account.js?v=c645128e"></script>
+</body>
+</html>
