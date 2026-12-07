@@ -1,4 +1,9 @@
-# Cleveland Foundation — Digital Experience Prototype
+# Giving Platform - V1 Prototype with LPL designs
+
+The Cleveland Foundation giving platform, first-release (V1) features only, with the landing page from the LaunchPad Lab (LPL) build at tcfgivingplatform.org. Live at <https://mobrien216.github.io/Giving_Platform_Landing_Full_4/>.
+
+**Where it came from:** a copy of [Giving_Platform_Landing_Full_3](https://github.com/mobrien216/Giving_Platform_Landing_Full_3) as of 12-07-2026 (commit `b986b5d`), with its full history. Changes made here do not flow back to Full_3, and Full_3's do not flow here.
+
 
 > **This is the V1 (board demo) version.** It shows only what the first release will include. The full prototype, with every idea explored so far, stays at [Giving_Platform_Landing_Full_2](https://github.com/mobrien216/Giving_Platform_Landing_Full_2); build back toward it from there.
 

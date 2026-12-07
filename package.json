@@ -1,7 +1,7 @@
 {
-  "name": "tcf-giving-platform-v1",
+  "name": "tcf-giving-platform-v1-lpl",
   "private": true,
-  "description": "Cleveland Foundation digital experience prototype (static site). No dependencies.",
+  "description": "Giving Platform - V1 Prototype with LPL designs (static site). No dependencies.",
   "scripts": {
     "build": "node scripts/build-popup-css.js && node scripts/stamp-assets.js && node scripts/build-pages.js",
     "check": "node scripts/stamp-assets.js --check && node scripts/build-pages.js --check",

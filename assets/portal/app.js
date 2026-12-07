@@ -103,7 +103,7 @@ function pin(sys, dark){ var m={ri:['Ren iPhi',''],sf:['Salesforce','sf'],cd:['C
    simulated sync queue that shows where it would land in
    Salesforce (CRM) or Ren iPhi (ERP).
    ============================================================ */
-var STORE_KEY = 'tcf-v1-donor-portal-profile';   /* V1 has its own key: Full_2 shares this browser origin on GitHub Pages */
+var STORE_KEY = 'tcf-v1-lpl-donor-portal-profile';   /* V1 has its own key: Full_2 shares this browser origin on GitHub Pages */
 function defaultState(){
   return {
     v:1, signedIn:false, keep:true, fundId:'wff',
