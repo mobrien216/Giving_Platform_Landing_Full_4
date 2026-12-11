@@ -12,7 +12,8 @@
   /* ---------- who is this ---------- */
   var reg = null; try { reg = JSON.parse(localStorage.getItem('tcf_registration') || 'null'); } catch(e){}
   var name = (reg && reg.name && reg.name.trim()) || 'Jamie Sullivan';
-  var role = reg && reg.segment === 'advisor' ? 'Professional Advisor' : 'Community Member';
+  var role = reg && reg.segment === 'advisor' ? 'Professional Advisor'
+           : reg && reg.subtype === 'business-leader' ? 'Business or Community Leader' : 'Community Member';
   var first = name.split(/\s+/)[0];
   var initials = name.split(/\s+/).map(function(p){ return p[0]; }).join('').slice(0, 2).toUpperCase();
   $('#avatar').textContent = initials;

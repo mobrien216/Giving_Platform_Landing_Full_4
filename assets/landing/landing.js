@@ -124,7 +124,9 @@ var POPUPS = {
   }},
   register:{k:'Join the Community',t:'Which one is you?',h:function(){
     var doors = [
-      ['Community Member','Everyday donors &amp; community leaders.',"beginRegistration('community',true)",'var(--emberDeep,var(--red))'],
+      ['Community Member','Everyday donors &amp; neighbors.',"beginRegistration('community',true)",'var(--emberDeep,var(--red))'],
+      ['Business or Community Leader','Connect with like-minded leaders.',"beginRegistrationAs('community','business-leader',true)",'var(--blue,#1a8da9)'],
+      ['I’m new to the foundation','Get to know us and find your place.',"beginRegistrationAs('community','new',true)",'var(--aqua,#19b9a9)'],
       ['Nonprofit Partner','Grantees &amp; organizational funds.',"openPopup('nonprofit',true)",'var(--moss)'],
       ['Professional Advisor','Charitable vehicles for your clients.',"beginRegistration('advisor',true)",'var(--olive)'],
       ['I have a fund here','DAF &amp; organizational fund holders.',"openPopup('login',true)",'var(--forest)']
@@ -514,6 +516,8 @@ var REG_SUBTYPE = null;
 var SUBTYPE_LABELS = {
   'resident':'Active City Resident',
   'civic-leader':'Community or Civic Leader',
+  'business-leader':'Business or Community Leader',
+  'new':'New to the Foundation',
   'professional-advisor':'Professional Advisor',
   'financial-advisor':'Financial Advisor',
   'estate-attorney':'Estate Attorney',
@@ -525,6 +529,12 @@ function beginRegistration(segment, push){
   if (segment === 'community'){ openPopup('tellus', push); }
   else if (segment === 'advisor'){ openPopup('sortAdvisor', push); }
   else { openPopup('tellus', push); }
+}
+/* the landing page's "Business or Community Leader" and "I'm new to the foundation" doors:
+   community registration, with the choice remembered as the subtype */
+function beginRegistrationAs(segment, subtype, push){
+  beginRegistration(segment, push);
+  REG_SUBTYPE = subtype;
 }
 function pickSubtype(val){
   REG_SUBTYPE = val;

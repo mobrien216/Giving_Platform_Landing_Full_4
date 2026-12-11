@@ -53,3 +53,49 @@ min-height:clamp(420px,62vh,640px);display:flex;align-items:center;}
 
 /* V1: footer fine print at the 12px floor */
 .site-footer small{font-size:12px;}
+
+/* ---- Small "others joined" nudge under the first (hero) and last (footer) calls to action ---- */
+.cta-nudge{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.875rem;line-height:1.35;color:inherit;opacity:.9;}
+.cta-nudge__dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--color-goldenrod,#f5ad30);box-shadow:0 0 0 4px rgba(245,173,48,.25);}
+.cta-nudge--end{justify-content:flex-end;}
+@media (max-width:1099px){ .hero .cta-nudge{justify-content:center;} }
+@media (max-width:767px){ .cta-nudge--end{justify-content:center;} }
+@media (max-width:880px){ .v1-hero .cta-nudge{justify-content:flex-start;} }
+
+/* ---- Grants ticker: each name in a brand color. Orange, aqua, blue and pink are deepened a little
+   toward the brand green so the 14px names still meet text contrast on white. ---- */
+.ticker__track li.ticker__name:nth-child(6n+1){color:var(--color-red,#cb1e4b);}
+.ticker__track li.ticker__name:nth-child(6n+2){color:color-mix(in srgb,var(--color-blue,#1a8da9) 80%,var(--color-green,#164430));}
+.ticker__track li.ticker__name:nth-child(6n+3){color:color-mix(in srgb,var(--color-orange,#ee7331) 70%,var(--color-green,#164430));}
+.ticker__track li.ticker__name:nth-child(6n+4){color:var(--color-mid-green,#086c43);}
+.ticker__track li.ticker__name:nth-child(6n+5){color:color-mix(in srgb,var(--color-pink,#c0629a) 80%,var(--color-green,#164430));}
+.ticker__track li.ticker__name:nth-child(6n+6){color:color-mix(in srgb,var(--color-aqua,#19b9a9) 60%,var(--color-green,#164430));}
+
+/* ---- "See why these neighbors joined": testimonial cards ---- */
+.testimonial{margin:0;display:flex;flex-direction:column;}
+.testimonial__media img{aspect-ratio:3/2;object-fit:cover;width:100%;}
+.testimonial .card__body{display:flex;flex-direction:column;flex:1;}
+.testimonial__quote{margin:0 0 var(--space-4,16px);padding:0;border:0;}
+.testimonial__quote p{margin:0;font-family:"Paralucent",sans-serif;font-weight:700;font-size:1.2rem;line-height:1.35;color:var(--color-text,#164430);}
+.testimonial__name{margin-top:auto;font-weight:700;color:var(--color-text,#164430);}
+.testimonial__name::before{color:var(--hue);}
+.testimonial__name::before{content:"\2014\00a0";font-weight:700;}
+
+/* ---- "See the difference, before you join": Impact Map / Impact Calculator tabs ---- */
+.tools-section .section__head .lede{max-width:44rem;margin-inline:auto;}
+.tool-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;margin:0 auto 24px;}
+.tool-tabs__tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;cursor:pointer;
+  padding:14px 18px;border-radius:var(--radius-lg,12px);border:1px solid var(--color-border,#d9ded6);background:var(--color-white,#fff);color:var(--color-text,#164430);
+  position:relative;overflow:hidden;transition:border-color .15s,box-shadow .15s;}
+.tool-tabs__tab::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--color-blue,#1a8da9);opacity:.35;}
+#tab-calc::before{background:var(--color-red,#cb1e4b);}
+.tool-tabs__tab[aria-selected="true"]{border-color:var(--color-green,#164430);box-shadow:0 0 0 1px var(--color-green,#164430);}
+.tool-tabs__tab[aria-selected="true"]::before{opacity:1;}
+.tool-tabs__tab:focus-visible{outline:3px solid var(--color-blue,#1a8da9);outline-offset:2px;}
+.tool-tabs__name{font-family:"Paralucent",sans-serif;font-weight:700;font-size:1.15rem;}
+.tool-tabs__sub{font-size:.875rem;color:var(--color-text-soft,#5b6b60);}
+.tool-panel .impact-map__list a[aria-current]{background:var(--color-wash-strong);}
+
+/* ---- Neighbors helping neighbors: latest news cards ---- */
+.news-card .media img{aspect-ratio:3/2;object-fit:cover;width:100%;}
+.news-card .card__title{font-size:1.25rem;line-height:1.25;}

@@ -11,7 +11,9 @@
   /* ---------- Buttons and links → the prototype ---------- */
   var PERSONA = { community_member: function(){ beginRegistration('community'); },
                   grantee: function(){ openPopup('nonprofit'); },
-                  professional_advisor: function(){ beginRegistration('advisor'); } };
+                  professional_advisor: function(){ beginRegistration('advisor'); },
+                  business_leader: function(){ beginRegistrationAs('community', 'business-leader'); },
+                  new_to_foundation: function(){ beginRegistrationAs('community', 'new'); } };
   document.addEventListener('click', function(e){
     var a = e.target.closest('[data-proto]');
     if (!a || a.tagName === 'FORM') return;
@@ -95,6 +97,39 @@
     window.addEventListener('resize', layout);
     window.addEventListener('load', layout);
     layout();
+  }
+
+  /* ---------- Impact Map / Impact Calculator tabs (open to everyone, before registration) ----------
+     assets/account/tools.js builds both tools; the map is drawn once its tab is on screen. */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tool-tabs [role="tab"]'));
+  if (tabs.length){
+    var showMap = function(){ if (window.TCFAccountTools && !$('#panel-map').hidden) window.TCFAccountTools.show('impact-map'); };
+    var select = function(tab, focus){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+      showMap();
+    };
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var k = e.key, n = tabs.length;
+        if (k === 'ArrowRight' || k === 'ArrowLeft'){ e.preventDefault(); select(tabs[(i + (k === 'ArrowRight' ? 1 : n - 1)) % n], true); }
+        else if (k === 'Home' || k === 'End'){ e.preventDefault(); select(tabs[k === 'Home' ? 0 : n - 1], true); }
+      });
+    });
+    /* Leaflet needs the map's box on screen to size itself: draw it as the section nears view */
+    var toolsSection = $('#tools');
+    if ('IntersectionObserver' in window && toolsSection){
+      var io = new IntersectionObserver(function(entries){
+        if (entries.some(function(en){ return en.isIntersecting; })){ showMap(); io.disconnect(); }
+      }, { rootMargin: '300px 0px' });
+      io.observe(toolsSection);
+    } else showMap();
   }
 
   /* ---------- index.html#join (used elsewhere in the prototype) opens registration ---------- */
