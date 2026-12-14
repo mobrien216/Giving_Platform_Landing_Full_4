@@ -696,7 +696,7 @@ VIEWS.home = function(){
   var f=F(), org=f.type==='org', s=series(), L=s.N-1;
   var yr=periodStats(s, ...rangeIdx(s, org?'FYTD':'YTD'));
   var cartN=S.cart.filter(function(c){return c.fund===f.id;}).length;
-  var html = '<div class="fundbar rise"><div class="fb-hi"><div class="fb-greet">'+greeting()+'</div><div class="fb-name">'+esc(S.profile.first)+'.</div></div>'+
+  var html = '<div class="fundbar rise"><div class="fb-hi"><h1 class="fb-head">Let\u2019s Transform the City Together.</h1><div class="fb-welcome">Welcome, '+esc(S.profile.first)+'</div></div>'+
       '<button class="btn btn-quiet btn-sm" onclick="go(\'advisor\')" aria-label="Message your advisor">'+ic('chat',16)+'Advisor</button></div>'+
     fundSwitch()+ agreementCard(f) + vaultHTML(false) + '<div class="gap-m"></div>';
   // quick panels — connected grid; a data row (colored top edges, see tcf-v3-site.css → Labels)

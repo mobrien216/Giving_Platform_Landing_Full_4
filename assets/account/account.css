@@ -30,3 +30,32 @@ html.intro-pending .intro{display:block}
 .acct-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:2000;background:#1E2B24;color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;max-width:calc(100vw - 32px);transition:opacity .2s,transform .2s;pointer-events:none}
 .acct-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){ .intro.lift{animation:none;display:none} }
+
+/* ---- tables (Your giving) scroll sideways on narrow screens instead of the page ---- */
+.acct-table{padding:0;overflow-x:auto}
+.acct-table .data-table td a{color:var(--color-green)}
+/* ---- Community Stories ---- */
+.acct-legend__avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--color-white);color:var(--color-green);font-family:var(--font-display);font-weight:700;font-size:24px;flex:none}
+.acct-legend__quote{font-family:var(--font-display);font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin:var(--space-5) 0}
+.acct-legend-card{cursor:pointer;text-align:left;font:inherit;border:0;padding:0;background:none;width:100%}
+.acct-legend-card .card{height:100%}
+.acct-legend-card .acct-legend__avatar{width:48px;height:48px;font-size:16px;background:var(--hue,var(--color-green));color:#fff}
+.acct-legend-card[aria-current] .card{box-shadow:0 0 0 3px var(--color-mid-green)}
+/* ---- contact dialog ---- */
+.acct-contact{width:min(640px,calc(100vw - 24px))}
+.acct-contact .field{display:grid;gap:6px}
+.acct-contact textarea.field__input{min-height:6rem}
+.acct-table .data-table td:first-child,.acct-table .data-table .badge{white-space:nowrap}
+
+/* ---- story cards: title and text capped at the Impact Map / Calculator card height (--story-cap, set in account.js) ---- */
+.acct-clamp{max-height:var(--story-cap,240px);overflow:hidden;position:relative}
+.acct-clamp.is-clamped:not(.is-open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(255,255,255,0),var(--color-white,#fff));pointer-events:none}
+.acct-clamp.is-open{max-height:none}
+.acct-more{align-self:flex-start;margin-top:8px;padding:8px 0;min-height:44px;font:inherit;font-weight:700;color:var(--color-green);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acct-more[hidden]{display:none}
+
+/* ---- phones: readable stat labels, comfortable tap targets ---- */
+@media (max-width: 767px){
+  .stat__label{font-size:12px}
+  .tag-row__toggle{min-height:32px;min-width:40px}
+}

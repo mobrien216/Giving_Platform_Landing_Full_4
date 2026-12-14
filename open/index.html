@@ -1400,6 +1400,7 @@ body.pins-on .pin{display:flex;}
      community | advisors   "Open a DAF" in a registration app (assets/giving/app.js → openDAF)
      signin                 "Open a Donor Advised Fund" on the portal sign-in page
      portal                 "Open another account" inside the portal (an existing holder)
+     account                "Open a fund" on the registration account page (account/)
 
    What it adds:
      · a Back link to wherever the person came from
@@ -1428,7 +1429,8 @@ body.pins-on .pin{display:flex;}
 
   /* ---- Back link ---- */
   var BACK = { community:['../community/','Back to the Giving Portal'], advisors:['../advisors/','Back to the Giving Portal'],
-               signin:['../portal/?signin=1','Back to sign in'], portal:['../portal/#/funds','Back to my account'] }[from]
+               signin:['../portal/?signin=1','Back to sign in'], portal:['../portal/#/funds','Back to my account'],
+               account:['../account/','Back to your account'] }[from]
              || ['../','Back to clevelandfoundation.org'];
   var logo = $('header.top .brand-logo');
   if (logo){ var a = document.createElement('a'); a.className = 'top-back'; a.href = BACK[0]; a.textContent = '← ' + BACK[1]; logo.insertAdjacentElement('afterend', a); }

@@ -706,3 +706,34 @@ body.frame-on .main{max-width:1240px;}
   .sect-rail .sr-main{min-width:0;flex:1 1 100%;}
   .sect-rail .sr-lead{display:none;}
 }
+
+/* ---- Side menu: dark green with white logo, icons and text, to match the registration account page (account/).
+   tcf-v3-site.css turns the drawer white; the #drawer selectors win over it. ---- */
+#drawer{background:var(--green);color:#fff;border-right:0;}
+#drawer .brand-logo.on-dark{filter:brightness(0) invert(1);}
+#drawer .brand-logo.text.on-dark{color:#fff;}
+#drawer .dr-close{background:rgba(255,255,255,.12);color:#fff;}
+#drawer .dr-who{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);}
+#drawer .dr-who .avatar{background:var(--orange);}
+#drawer .dr-who .n{color:#fff;}
+#drawer .dr-who .f{color:rgba(255,255,255,.75);}
+#drawer .dr-sec{color:rgba(255,255,255,.7);}
+#drawer .dr-item,#drawer .dr-item svg{color:#fff;}
+#drawer .dr-item{font-weight:500;border-radius:4px;}
+#drawer .dr-item:hover{background:rgba(255,255,255,.08);color:#fff;}
+#drawer .dr-item.sel{background:rgba(255,255,255,.14);color:#fff;font-weight:700;}
+#drawer .dr-item.sel::before{display:none;}
+#drawer .dr-item.sel svg{color:#fff;}
+#drawer .dr-foot{border-top:1px solid rgba(255,255,255,.14);}
+#drawer .dr-foot .btn-onhero{border-color:rgba(255,255,255,.6)!important;color:#fff!important;}
+#drawer .dr-foot .btn-onhero:hover{background:rgba(255,255,255,.1)!important;}
+
+/* ---- Dashboard headline (fundbar): "Let's Transform the City Together." with "Welcome, <first name>" beneath ---- */
+.fb-head{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,5.4vw,34px);letter-spacing:-.03em;line-height:1.08;color:var(--forest);margin:0;}
+.fb-welcome{font-family:var(--f-display);font-weight:700;font-size:clamp(17px,3.6vw,20px);color:var(--green);margin-top:6px;}
+
+/* Phones: the seven date-range buttons share the row instead of the last one running off screen */
+@media (max-width: 480px){
+  .range-row .ranges{flex:1;min-width:0}
+  .range-row .ranges > *{flex:1 1 auto;min-width:0;padding-left:4px;padding-right:4px;letter-spacing:0;font-size:12px;text-align:center}
+}

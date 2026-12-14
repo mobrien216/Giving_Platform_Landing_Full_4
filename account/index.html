@@ -16,9 +16,9 @@
 <link rel="preload" href="../assets/fonts/paralucent-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/source-sans-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site/application.css?v=41a4ef9e">
-<link rel="stylesheet" href="../assets/site/site.css?v=8aff75ef">
+<link rel="stylesheet" href="../assets/site/site.css?v=11a6be61">
 <link rel="stylesheet" href="../assets/account/leaflet.css?v=0f579458">
-<link rel="stylesheet" href="../assets/account/account.css?v=2576b1b3">
+<link rel="stylesheet" href="../assets/account/account.css?v=fcb36a18">
 <link rel="icon" href="../assets/img/favicon.svg">
 </head>
 <body class="page-dashboard">
@@ -55,6 +55,18 @@
           </a>
         </li>
         <li>
+          <a class="side-nav__link" href="#/community-stories" data-view="community-stories">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l2.9 6.3L21 9l-4.9 4.4L17.4 20 12 16.7 6.6 20l1.3-6.6L3 9l6.1-.7z"></path></svg>
+            <span>Community Stories</span>
+          </a>
+        </li>
+        <li>
+          <a class="side-nav__link" href="#/your-giving" data-view="your-giving">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"></path></svg>
+            <span>Your Giving</span>
+          </a>
+        </li>
+        <li>
           <a class="side-nav__link" href="#/impact-map" data-view="impact-map">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15"></path><path d="M15 6v15"></path></svg>
             <span>Impact Map</span>
@@ -66,7 +78,7 @@
             <span>Impact Calculator</span>
           </a>
         </li>
-        <li class="side-nav__cta"><a class="btn btn--accent btn--sm" href="../#give">Give</a></li>
+        <li class="side-nav__cta"><a class="btn btn--accent btn--sm" href="../#give">Give Now</a></li>
       </ul>
     </nav>
 
@@ -105,7 +117,8 @@
               <div class="palette-art palette-art--corner" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
               <div class="relative max-w-xl">
                 <p class="eyebrow" id="welcomeRole">Community Member</p>
-                <h1 class="mb-2" id="welcomeName">Welcome, Jamie</h1>
+                <h1 class="mb-2">Let's Transform the City Together.</h1>
+                <p class="h3 mb-3" id="welcomeName">Welcome, Jamie</p>
                 <p class="lede mb-0">You're part of a community that wants to see Greater Cleveland thrive, now and for generations to come. Below, you'll see tools tailored to your interests.</p>
               </div>
             </div>
@@ -137,8 +150,45 @@
 
           <div>
             <h2 class="mb-4">Stories for you</h2>
-            <div class="cols cols--3 cols--phone-2" id="overviewStories"></div>
+            <div class="cols cols--3" id="overviewStories"></div>
             <p class="mt-6 mb-0"><a class="btn btn--secondary btn--md" href="#/for-you">See all stories for you</a></p>
+          </div>
+
+          <div>
+            <h2 class="mb-4">Your giving</h2>
+            <div class="acct-table card"><table class="data-table" id="givingRecent">
+              <caption>Your most recent gifts</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Designation</th><th scope="col">Status</th><th scope="col" class="is-numeric">Amount</th><th scope="col">Receipt</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+            <p class="mt-6 mb-0"><a class="btn btn--secondary btn--md" href="#/your-giving">See all your giving</a></p>
+          </div>
+
+          <div>
+            <h2 class="mb-4">Take your giving further</h2>
+            <div class="cols cols--3">
+              <section class="card card--fill on-dark">
+                <div class="card__body">
+                  <h3 class="mb-1">Talk with an advisor</h3>
+                  <p class="mb-5 text-sm">Not sure where to start? Our philanthropy team will help you find the right way to give.</p>
+                  <div class="mt-auto"><button type="button" class="btn btn--accent btn--md btn--full" data-contact="advisor">Contact advisor</button></div>
+                </div>
+              </section>
+              <section class="card card--fill">
+                <div class="card__body">
+                  <h3 class="mb-1">Gift for the future</h3>
+                  <p class="mb-5 text-sm">Leave a lasting gift to the region through your will, retirement account or other assets.</p>
+                  <div class="mt-auto"><button type="button" class="btn btn--secondary btn--md btn--full" data-contact="planned">Explore planned giving</button></div>
+                </div>
+              </section>
+              <section class="card card--fill">
+                <div class="card__body">
+                  <h3 class="mb-1">Open a fund</h3>
+                  <p class="mb-5 text-sm">A donor advised fund lets you recommend grants to causes you care about, with our help.</p>
+                  <div class="mt-auto"><button type="button" class="btn btn--secondary btn--md btn--full" data-contact="fund">Learn about funds</button></div>
+                </div>
+              </section>
+            </div>
           </div>
         </div>
       </div>
@@ -153,7 +203,37 @@
           <p class="lede mb-0">News and stories from across Greater Cleveland, picked for the causes you care about.</p>
         </header>
         <div class="acct-filters" id="storyFilters" role="group" aria-label="Filter stories by cause"></div>
-        <div class="cols cols--3 cols--phone-2" id="allStories"></div>
+        <div class="cols cols--3" id="allStories"></div>
+      </div>
+    </section>
+
+    <!-- ============ COMMUNITY STORIES (the Local Legends feature: one Clevelander each month) ============ -->
+    <section class="section section--muted acct-view" data-view="community-stories" hidden>
+      <div class="wrap">
+        <header class="mb-8">
+          <h1 class="mb-2">Community Stories</h1>
+          <p class="lede mb-0 max-w-xl">The people who shaped Cleveland, one story each month.</p>
+        </header>
+        <section class="card on-dark" id="legendFeature" aria-live="polite"></section>
+        <h2 class="mt-10 mb-4">More Community Stories</h2>
+        <div class="cols cols--3" id="legendGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ YOUR GIVING ============ -->
+    <section class="section section--muted acct-view" data-view="your-giving" hidden>
+      <div class="wrap">
+        <header class="mb-8">
+          <h1 class="mb-2">Your Giving</h1>
+          <p class="lede mb-0 max-w-xl">Every gift you've made, with a receipt for each.</p>
+        </header>
+        <div class="cols cols--3 mb-8" id="givingTotals"></div>
+        <div class="acct-table card"><table class="data-table" id="givingAll">
+          <caption>All your gifts</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Designation</th><th scope="col">Status</th><th scope="col" class="is-numeric">Amount</th><th scope="col">Receipt</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="mt-6 mb-0"><a class="btn btn--primary btn--md" href="../#give">Give now</a></p>
       </div>
     </section>
 
@@ -289,12 +369,57 @@
     <div class="flex justify-end"><button type="button" class="btn btn--primary btn--md" id="readerClose">Close</button></div>
   </div>
 </dialog>
+<!-- contact us (demo: nothing is sent) -->
+<dialog class="acct-reader acct-contact" id="contact" aria-labelledby="contactTitle">
+  <form class="acct-reader__body" id="contactForm" method="dialog">
+    <p class="eyebrow mb-1" id="contactKick">Philanthropy team</p>
+    <h2 id="contactTitle" class="mt-0 mb-2">Talk with an advisor</h2>
+    <p class="mb-5" id="contactLede"></p>
+    <div class="acct-fund-start mb-5" id="contactFundStart" hidden>
+      <a class="btn btn--primary btn--md" href="../open/?from=account">Open a fund online</a>
+      <p class="text-sm mt-2 mb-0 acct-note">About 10 minutes, from $10,000. Or ask us to reach out first, below.</p>
+    </div>
+    <div class="grid gap-4">
+      <div class="cols cols--2 gap-4">
+        <div class="field"><label class="field__label" for="cName">Name</label><input class="field__input" id="cName" autocomplete="name" required></div>
+        <div class="field"><label class="field__label" for="cEmail">Email</label><input class="field__input" id="cEmail" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label class="field__label" for="cPhone">Phone (optional)</label><input class="field__input" id="cPhone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label class="field__label" for="cWhen">Best way to reach you</label>
+        <select class="field__input" id="cWhen"><option>Email me</option><option>Call me, mornings</option><option>Call me, afternoons</option><option>Set up a meeting</option></select></div>
+      <div class="field"><label class="field__label" for="cMsg">What would you like to talk about?</label><textarea class="field__input" id="cMsg" rows="3"></textarea></div>
+    </div>
+    <p class="text-sm acct-note mt-4">Demo: nothing is sent. In the real platform this goes to the Foundation's philanthropy team.</p>
+    <div class="flex flex-wrap justify-end gap-3 mt-4">
+      <button type="button" class="btn btn--secondary btn--md" id="contactCancel">Cancel</button>
+      <button type="submit" class="btn btn--primary btn--md" id="contactSend">Send</button>
+    </div>
+  </form>
+  <div class="acct-reader__body" id="contactDone" hidden>
+    <p class="eyebrow mb-1">Thank you</p>
+    <h2 class="mt-0 mb-2">We'll be in touch</h2>
+    <p class="mb-5" id="contactDoneText"></p>
+    <div class="flex justify-end"><button type="button" class="btn btn--primary btn--md" id="contactClose">Close</button></div>
+  </div>
+</dialog>
+
+<!-- gift receipt (demo) -->
+<dialog class="acct-reader" id="receipt" aria-labelledby="receiptTitle">
+  <div class="acct-reader__body">
+    <p class="eyebrow mb-1">Gift receipt</p>
+    <h2 id="receiptTitle" class="mt-0 mb-4">The Cleveland Foundation</h2>
+    <dl class="summary" id="receiptBody"></dl>
+    <p class="text-sm acct-note mt-4">Sample receipt for the demo. No goods or services were provided in exchange for this gift.</p>
+    <div class="flex justify-end gap-3 mt-4"><button type="button" class="btn btn--secondary btn--md" id="receiptPrint">Print</button><button type="button" class="btn btn--primary btn--md" id="receiptClose">Close</button></div>
+  </div>
+</dialog>
 <div class="acct-toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script src="../assets/portal/data.js?v=4d226ba6"></script>
 <script src="../assets/account/map-data.js?v=7487ab2e"></script>
 <script src="../assets/account/tools.js?v=97572b98"></script>
-<script src="../assets/account/account.js?v=5a520d63"></script>
+<script src="../assets/account/account.js?v=203d51a4"></script>
 </body>
 </html>

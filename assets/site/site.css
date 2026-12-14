@@ -53,3 +53,12 @@ min-height:clamp(420px,62vh,640px);display:flex;align-items:center;}
 
 /* V1: footer fine print at the 12px floor */
 .site-footer small{font-size:12px;}
+
+/* Ticker: a colored square before each grantee, by area of interest (landing-live.js) */
+.ticker__name.v1-tick{display:flex;align-items:center;gap:10px}
+.ticker__square{display:inline-block;width:10px;height:10px;flex:none;background:var(--hue,var(--color-goldenrod))}
+
+/* Phones: bigger tap area for the header links (Give Now, Account) */
+@media (max-width: 767px){
+  .site-header .nav-link,header .nav-link{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}
+}
