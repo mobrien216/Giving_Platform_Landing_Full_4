@@ -53,8 +53,9 @@
   function card(s, i, where){
     return '<article class="card card--link card--hued card--fill hue-' + s.hue + ' acct-story" data-story="' + i + '">'
       + '<div class="media"><img alt="" loading="lazy" width="900" height="619" src="' + s.img + '"></div>'
-      + '<div class="card__body"><h3 class="card__title mb-2"><a href="#/for-you" data-story-link="' + i + '">' + esc(s.title) + '</a></h3>'
-      + '<p class="card__text">' + esc(s.text) + '</p>'
+      + '<div class="card__body"><div class="acct-clamp"><h3 class="card__title mb-2"><a href="#/for-you" data-story-link="' + i + '">' + esc(s.title) + '</a></h3>'
+      + '<p class="card__text">' + esc(s.text) + '</p></div>'
+      + '<button type="button" class="acct-more" aria-expanded="false" hidden>Read more…</button>'
       + '<div class="mt-auto pt-4">' + tagRow(s.tags, where + i) + '</div></div></article>';
   }
   $('#overviewStories').innerHTML = STORIES.slice(0, 3).map(function(s, i){ return card(s, i, 'o'); }).join('');
@@ -65,7 +66,7 @@
     $('#allStories').innerHTML = STORIES.map(function(s, i){ return (filter === 'All' || s.tags.indexOf(filter) > -1) ? card(s, i, 'a') : ''; }).join('');
   }
   renderAll();
-  $('#storyFilters').addEventListener('click', function(e){ var b = e.target.closest('[data-filter]'); if (b){ filter = b.getAttribute('data-filter'); renderAll(); } });
+  $('#storyFilters').addEventListener('click', function(e){ var b = e.target.closest('[data-filter]'); if (b){ filter = b.getAttribute('data-filter'); renderAll(); fitClamps(); } });
 
   /* tag overflow ("+1") and opening a story */
   var reader = $('#reader');
@@ -75,6 +76,14 @@
       e.preventDefault(); e.stopPropagation();
       var panel = document.getElementById(t.getAttribute('aria-controls')), open = t.getAttribute('aria-expanded') === 'true';
       t.setAttribute('aria-expanded', !open); panel.hidden = open;
+      return;
+    }
+    var more = e.target.closest('.acct-more');
+    if (more){
+      e.preventDefault(); e.stopPropagation();
+      var open = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', open); more.textContent = open ? 'Show less' : 'Read more…';
+      more.previousElementSibling.classList.toggle('is-open', open);
       return;
     }
     var c = e.target.closest('[data-story]');
@@ -199,6 +208,24 @@
   $('#contactClose').addEventListener('click', function(){ contact.close(); });
   contact.addEventListener('click', function(e){ if (e.target === contact) contact.close(); });
 
+  /* ---------- long text: cap at the height of the Impact Map / Impact Calculator cards, with Read more ---------- */
+  function fitClamps(){
+    var feature = $('.card--hued.hue-blue');
+    var h = feature && feature.offsetHeight;
+    if (h) document.documentElement.style.setProperty('--story-cap', h + 'px');
+    $$('.acct-clamp').forEach(function(box){
+      if (!box.offsetParent) return;                  /* hidden view: measured when shown */
+      var btn = box.nextElementSibling, open = box.classList.contains('is-open');
+      box.classList.toggle('is-open', false);
+      var long = box.scrollHeight > box.clientHeight + 4;
+      box.classList.toggle('is-open', open);
+      box.classList.toggle('is-clamped', long);
+      btn.hidden = !long;
+    });
+  }
+  var fitT; window.addEventListener('resize', function(){ clearTimeout(fitT); fitT = setTimeout(fitClamps, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitClamps);
+
   /* ---------- views ---------- */
   var VIEWS = ['overview', 'for-you', 'community-stories', 'your-giving', 'impact-map', 'impact-calculator'];
   function setNav(open){ $('#navToggle').setAttribute('aria-expanded', open ? 'true' : 'false'); }
@@ -207,7 +234,8 @@
     if (VIEWS.indexOf(v) < 0) v = 'overview';
     $$('.acct-view').forEach(function(sec){ sec.hidden = sec.getAttribute('data-view') !== v; });
     $$('.side-nav__link').forEach(function(a){ if (a.getAttribute('data-view') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (window.TCFAccountTools) window.TCFAccountTools.show(v);   /* the map sizes itself once it is visible */
+    if (window.TCFAccountTools) window.TCFAccountTools.show(v);
+    fitClamps();   /* the map sizes itself once it is visible */
     document.title = ({ 'overview':'Your account', 'for-you':'Stories for you', 'community-stories':'Community Stories', 'your-giving':'Your Giving', 'impact-map':'Impact Map', 'impact-calculator':'Impact Calculator' })[v] + ' | Cleveland Foundation';
     window.scrollTo(0, 0);
     setNav(false);

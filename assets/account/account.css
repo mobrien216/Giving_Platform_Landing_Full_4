@@ -46,3 +46,16 @@ html.intro-pending .intro{display:block}
 .acct-contact .field{display:grid;gap:6px}
 .acct-contact textarea.field__input{min-height:6rem}
 .acct-table .data-table td:first-child,.acct-table .data-table .badge{white-space:nowrap}
+
+/* ---- story cards: title and text capped at the Impact Map / Calculator card height (--story-cap, set in account.js) ---- */
+.acct-clamp{max-height:var(--story-cap,240px);overflow:hidden;position:relative}
+.acct-clamp.is-clamped:not(.is-open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(255,255,255,0),var(--color-white,#fff));pointer-events:none}
+.acct-clamp.is-open{max-height:none}
+.acct-more{align-self:flex-start;margin-top:8px;padding:8px 0;min-height:44px;font:inherit;font-weight:700;color:var(--color-green);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acct-more[hidden]{display:none}
+
+/* ---- phones: readable stat labels, comfortable tap targets ---- */
+@media (max-width: 767px){
+  .stat__label{font-size:12px}
+  .tag-row__toggle{min-height:32px;min-width:40px}
+}

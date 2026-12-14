@@ -236,5 +236,5 @@ See **REFACTOR-NOTES.md** for what changed in the October 2026 clean-up and the 
 | Area | Change |
 |---|---|
 | Landing | "Join the Community" replaces Register and "Give Now" replaces Give/Donate; ticker grantees get a colored square by area of interest (`assets/site/ticker-areas.js`); new photos in Who are you, Local Stories, Giving Impact and How it works step 1 |
-| Account page | Community Stories (the Local Legends feature, Fred Goff as this month's story); Your Giving view and an Overview table with sample receipts; Take your giving further cards with demo contact forms (nothing is sent; "Open a fund" also links to the Open a DAF flow); headline "Let's Transform the City Together." over "Welcome, Jamie" |
+| Account page | Community Stories (the Local Legends feature, Fred Goff as this month's story); Your Giving view and an Overview table with sample receipts; Take your giving further cards with demo contact forms (nothing is sent; "Open a fund" also links to the Open a DAF flow); headline "Let's Transform the City Together." over "Welcome, Jamie"; story text capped at the Impact Map card height with "Read more…", one column on phones |
 | Portal | Same headline over "Welcome, Taylor"; dark green side menu with white logo, icons and text |
