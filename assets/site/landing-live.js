@@ -10,6 +10,7 @@
 
   /* ---------- Buttons and links → the prototype ---------- */
   var PERSONA = { community_member: function(){ beginRegistration('community'); },
+                  new_to_foundation: function(){ beginRegistration('community'); },
                   grantee: function(){ openPopup('nonprofit'); },
                   professional_advisor: function(){ beginRegistration('advisor'); } };
   document.addEventListener('click', function(e){
@@ -56,19 +57,15 @@
     });
   }
 
-  /* ---------- Ticker markers: one colored square per grant, by area of interest ---------- */
+  /* ---------- Ticker: each grantee's name in the color of its area of interest ---------- */
   var AREA_HUE = { 'Arts & Culture':'orange', 'Education':'blue', 'Environment and Animals':'green', 'Health':'red',
                    'Human Services':'pink', 'Public / Society Benefit':'aqua', 'Religion':'goldenrod',
                    'International / Foreign Affairs':'goldenrod', 'Mutual/Membership Org':'goldenrod', 'Other':'goldenrod' };
   var AREAS = window.TCF_TICKER_AREAS || {};
   document.querySelectorAll('.ticker__track li.ticker__name').forEach(function(li){
     var name = li.textContent.trim(), area = AREAS[name] || 'Other';
-    var sq = document.createElement('span');
-    sq.className = 'ticker__square hue-' + (AREA_HUE[area] || 'goldenrod');
-    sq.setAttribute('aria-hidden', 'true');
-    li.classList.add('v1-tick');
+    li.classList.add('v1-tick', 'hue-' + (AREA_HUE[area] || 'goldenrod'));
     li.title = area;
-    li.insertBefore(sq, li.firstChild);
   });
 
   /* ---------- Header hides on scroll down, returns on scroll up ---------- */

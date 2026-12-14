@@ -54,11 +54,20 @@ min-height:clamp(420px,62vh,640px);display:flex;align-items:center;}
 /* V1: footer fine print at the 12px floor */
 .site-footer small{font-size:12px;}
 
-/* Ticker: a colored square before each grantee, by area of interest (landing-live.js) */
-.ticker__name.v1-tick{display:flex;align-items:center;gap:10px}
-.ticker__square{display:inline-block;width:10px;height:10px;flex:none;background:var(--hue,var(--color-goldenrod))}
+/* Ticker: each grantee's name in its area-of-interest color (landing-live.js); darkened a little so it reads on white */
+.ticker__name.v1-tick{color:color-mix(in srgb,var(--hue) 82%,#000)}
 
 /* Phones: bigger tap area for the header links (Give Now, Account) */
 @media (max-width: 767px){
   .site-header .nav-link,header .nav-link{display:inline-flex;align-items:center;min-height:40px;padding-inline:6px}
+}
+
+/* Who are you? (desktop): when an option is opened and the card grows past the photo,
+   the photo grows with it so the bottom of the open card and the bottom of the photo line up */
+@media (min-width: 1024px){
+  .who-cols{align-items:stretch}
+  .who-left{display:flex;flex-direction:column}
+  .who-left .who-photo{flex:1 1 auto;aspect-ratio:auto;min-height:0}
+  .who-left .who-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .who-left .who-photo::before{content:"";display:block;padding-top:56.25%}   /* never shorter than 16:9 */
 }
